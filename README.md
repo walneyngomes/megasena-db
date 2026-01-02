@@ -1,47 +1,84 @@
-# Projeto Mega-Sena – Banco de Dados SQL
+# 🎲 Projeto Mega-Sena – Banco de Dados SQL
 
-Este projeto tem como objetivo demonstrar a criação e manipulação de um banco de dados relacional utilizando **SQL Server**, simulando um cenário simples de apostas da Mega-Sena.
+![Modelo do Banco de Dados](./img/diagrama_megasena.png)
 
-## Objetivo
-Modelar usuários, cartelas e apostas, analisar os resultados e gerar uma tabela final de análise preparada para consumo em ferramentas de BI, como o **Power BI**.
+Este projeto demonstra a criação e utilização de um **banco de dados relacional em SQL Server**, simulando um cenário simples de apostas da **Mega-Sena**, desde o cadastro de usuários até a análise do resultado final.
 
-## Estrutura do Banco de Dados
+---
 
-### Tabela `usuario`
-Armazena os dados dos usuários cadastrados no sistema.
-- Identificador único do usuário
-- Idade com validação mínima de 18 anos
-- Nome do usuário
+## 📌 Objetivo do Projeto
 
-### Tabela `cartela`
-Representa as cartelas de apostas associadas aos usuários.
+O objetivo é:
+- Praticar **DDL e DML**
+- Trabalhar com **relacionamentos entre tabelas**
+- Aplicar **constraints** (PK, FK, CHECK)
+- Gerar uma **tabela analítica** pronta para consumo no **Power BI**
+
+---
+
+## 🗂️ Estrutura do Banco de Dados
+
+![Estrutura das Tabelas](./img/estrutura_tabelas.png)
+
+### 👤 Tabela `usuario`
+Responsável por armazenar os dados dos usuários cadastrados no sistema.
+- ID único do usuário
+- Nome
+- Idade (com validação mínima de 18 anos)
+
+---
+
+### 🎫 Tabela `cartela`
+Representa as cartelas de apostas.
 - Cada cartela pertence a um único usuário
-- Relacionamento com a tabela `usuario` via chave estrangeira
+- Relacionamento direto com a tabela `usuario`
 
-### Tabela `bola`
+---
+
+### 🔢 Tabela `bola`
 Armazena os números apostados em cada cartela.
 - Cada cartela possui uma única combinação de números
 - Relacionamento com a tabela `cartela`
 
-### Tabela `tab_analise_power_bi`
-Tabela analítica criada para armazenar o resultado das apostas.
-- Indica se o usuário foi **VENCEDOR** ou **PERDEU**
-- Registra automaticamente a data da análise
-- Estrutura ideal para relatórios e dashboards
+---
 
-## Lógica de Análise
-A verificação do resultado é feita comparando os números apostados (`bola1` e `bola2`) com a combinação vencedora definida no sistema.  
-Caso os números coincidam, o usuário é classificado como **VENCEDOR**, caso contrário como **PERDEU**.
+### 📊 Tabela `tab_analise_power_bi`
+Tabela final de análise, criada para facilitar relatórios e dashboards.
+- Nome do usuário
+- Situação da aposta (**VENCEDOR** ou **PERDEU**)
+- Data automática da análise
 
-## Tecnologias Utilizadas
+---
+
+## 🧠 Lógica de Negócio
+
+![Lógica de Análise](./img/logica_analise.png)
+
+A lógica de verificação funciona da seguinte forma:
+- Os números apostados são comparados com a combinação vencedora
+- Caso os números coincidam, o usuário é classificado como **VENCEDOR**
+- Caso contrário, é classificado como **PERDEU**
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
 - SQL Server
 - SQL (DDL e DML)
 - Modelagem Relacional
 - Preparação de dados para Power BI
 
-## Observações
-Este projeto tem fins **didáticos**, sendo uma simulação simplificada da Mega-Sena. A lógica pode ser facilmente expandida para mais números, múltiplas cartelas por usuário e regras mais complexas.
+---
+
+## ⚠️ Observações
+
+Este projeto possui **finalidade educacional** e representa uma versão simplificada da Mega-Sena.  
+A estrutura pode ser facilmente expandida para:
+- Mais números por aposta
+- Múltiplas cartelas por usuário
+- Histórico de sorteios
+- Integração com BI
 
 ---
 
-📌 *Projeto desenvolvido para estudo de banco de dados, relacionamentos, constraints e consultas analíticas.*
+📌 *Projeto desenvolvido para estudo de banco de dados, relacionamentos e consultas analíticas.*
